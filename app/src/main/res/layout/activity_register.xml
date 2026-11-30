@@ -4,13 +4,13 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <!-- Background biru bagian atas -->
+    <!-- BACKGROUND BIRU BAGIAN ATAS -->
     <View
         android:layout_width="match_parent"
         android:layout_height="403dp"
-        android:background="#3978D0" />
+        android:background="#1557E8" />
 
-    <!-- Judul halaman -->
+    <!-- JUDUL HALAMAN -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -22,7 +22,7 @@
         android:textStyle="bold"
         android:fontFamily="sans" />
 
-    <!-- Kartu form pendaftaran -->
+    <!-- KARTU FORM PENDAFTARAN -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -40,7 +40,7 @@
             android:orientation="vertical"
             android:padding="28dp">
 
-            <!-- Nama -->
+            <!-- NAMA -->
             <EditText
                 android:id="@+id/etNama"
                 android:layout_width="match_parent"
@@ -54,7 +54,7 @@
                 android:textColorHint="#999999"
                 android:textSize="12sp" />
 
-            <!-- Username -->
+            <!-- USERNAME -->
             <EditText
                 android:id="@+id/etUsername"
                 android:layout_width="match_parent"
@@ -69,7 +69,7 @@
                 android:textColorHint="#999999"
                 android:textSize="12sp" />
 
-            <!-- Nomor HP -->
+            <!-- NOMOR HP -->
             <EditText
                 android:id="@+id/etNomor"
                 android:layout_width="match_parent"
@@ -85,7 +85,7 @@
                 android:textColorHint="#999999"
                 android:textSize="12sp" />
 
-            <!-- Password -->
+            <!-- PASSWORD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
@@ -116,36 +116,36 @@
                     android:paddingStart="10dp"
                     android:paddingEnd="12dp"
                     android:text="Lihat"
-                    android:textColor="#3978D0"
+                    android:textColor="#1557E8"
                     android:textSize="11sp" />
 
             </LinearLayout>
 
-            <!-- Ingat Saya -->
+            <!-- INGAT SAYA -->
             <CheckBox
                 android:id="@+id/cbIngat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:buttonTint="#3978D0"
+                android:buttonTint="#1557E8"
                 android:text="Ingat saya"
                 android:textColor="#777777"
                 android:textSize="12sp" />
 
-            <!-- Tombol Daftar -->
+            <!-- TOMBOL DAFTAR -->
             <Button
                 android:id="@+id/btnDaftar"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="12dp"
-                android:backgroundTint="#3978D0"
+                android:backgroundTint="#1557E8"
                 android:text="Daftar"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Link Login -->
+            <!-- LINK LOGIN -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -165,7 +165,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Masuk Sekarang"
-                    android:textColor="#3978D0"
+                    android:textColor="#1557E8"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 

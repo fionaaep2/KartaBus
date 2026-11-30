@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,10 +12,10 @@
         <!-- HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="125dp"
+            android:layout_height="145dp"
             android:orientation="vertical"
             android:background="#1557E8"
-            android:padding="18dp">
+            android:padding="20dp">
 
             <TextView
                 android:id="@+id/btnKembaliDetail"
@@ -31,10 +30,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="15dp"
                 android:text="Detail Pemesanan"
                 android:textColor="#FFFFFF"
-                android:textSize="22sp"
+                android:textSize="23sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -42,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:text="Periksa kembali pesananmu"
                 android:textColor="#E5EDFF"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
 
         </LinearLayout>
 
@@ -51,9 +50,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
 
-            <!-- INFORMASI PERJALANAN -->
+            <!-- STATUS -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -64,16 +63,43 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Informasi Perjalanan"
+                    android:text="Konfirmasi Pesanan"
                     android:textColor="#1557E8"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Pastikan seluruh informasi perjalanan dan data pemesan sudah benar."
+                    android:textColor="#777777"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <!-- DETAIL PERJALANAN -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="Informasi Perjalanan"
+                android:textColor="#222222"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/bg_register_card">
+
+                <TextView
                     android:id="@+id/tvDetailBus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
                     android:text="Bus Eksekutif"
                     android:textColor="#222222"
                     android:textSize="15sp"
@@ -83,76 +109,71 @@
                     android:id="@+id/tvDetailRute"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Surakarta → Jogja"
-                    android:textColor="#333333"
-                    android:textSize="14sp" />
+                    android:layout_marginTop="12dp"
+                    android:text="Semarang → Jogja"
+                    android:textColor="#222222"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvDetailTanggal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="9dp"
                     android:text="Tanggal perjalanan"
-                    android:textColor="#777777"
-                    android:textSize="13sp" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="15dp"
-                    android:background="#E5E7EB" />
+                    android:textColor="#666666"
+                    android:textSize="14sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvDetailJam"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:text="Nomor Kursi"
-                    android:textColor="#777777"
-                    android:textSize="12sp" />
+                    android:layout_marginTop="7dp"
+                    android:text="Jam keberangkatan"
+                    android:textColor="#666666"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvDetailKursi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="D2"
-                    android:textColor="#222222"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="7dp"
+                    android:text="Kursi: D3"
+                    android:textColor="#666666"
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
-            <!-- INFORMASI PEMESAN -->
+            <!-- DATA PEMESAN -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="Data Pemesan"
+                android:textColor="#222222"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:layout_marginTop="16dp"
                 android:background="@drawable/bg_register_card">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Informasi Pemesan"
-                    android:textColor="#1557E8"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:text="Nama Lengkap"
-                    android:textColor="#777777"
+                    android:textColor="#888888"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvDetailNama"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="4dp"
                     android:text="Nama Pemesan"
                     android:textColor="#222222"
                     android:textSize="14sp"
@@ -163,144 +184,76 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:text="Nomor HP"
-                    android:textColor="#777777"
+                    android:textColor="#888888"
                     android:textSize="12sp" />
 
                 <TextView
-                    android:id="@+id/tvDetailNomorHp"
+                    android:id="@+id/tvDetailNomor"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="08xxxxxxxxxx"
+                    android:layout_marginTop="4dp"
+                    android:text="Nomor HP"
                     android:textColor="#222222"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:text="Email"
-                    android:textColor="#777777"
+                    android:textColor="#888888"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvDetailEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="email@example.com"
+                    android:layout_marginTop="4dp"
+                    android:text="Email pemesan"
                     android:textColor="#222222"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
 
-            <!-- RINCIAN PEMBAYARAN -->
+            <!-- TOTAL PEMBAYARAN -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
                 android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_marginTop="16dp"
+                android:padding="18dp"
                 android:background="@drawable/bg_register_card">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rincian Pembayaran"
+                    android:text="Total Pembayaran"
+                    android:textColor="#666666"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvDetailTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Rp150.000"
                     android:textColor="#1557E8"
-                    android:textSize="16sp"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Harga per kursi"
-                        android:textColor="#777777"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvDetailHarga"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Rp150.000"
-                        android:textColor="#333333"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Jumlah kursi"
-                        android:textColor="#777777"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvDetailJumlah"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1 kursi"
-                        android:textColor="#333333"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="16dp"
-                    android:background="#E5E7EB" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="15dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Total Pembayaran"
-                        android:textColor="#222222"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvDetailTotal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Rp150.000"
-                        android:textColor="#1557E8"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
 
             </LinearLayout>
 
-            <!-- TOMBOL LANJUT -->
+            <!-- TOMBOL LANJUT PEMBAYARAN -->
             <Button
                 android:id="@+id/btnLanjutPembayaran"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="54dp"
                 android:layout_marginTop="22dp"
-                android:layout_marginBottom="20dp"
+                android:layout_marginBottom="24dp"
                 android:text="Lanjut ke Pembayaran"
+                android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold"

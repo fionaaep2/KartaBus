@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <!-- Background biru -->
+    <!-- Background biru: TETAP -->
     <View
         android:layout_width="match_parent"
         android:layout_height="403dp"
@@ -44,17 +44,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_register_input"
-                android:gravity="center"
-                android:orientation="horizontal"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:src="@drawable/google_logo"
+                    android:contentDescription="Google Logo"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Google Logo" />
+                    android:src="@drawable/google_logo" />
 
                 <TextView
                     android:layout_width="wrap_content"

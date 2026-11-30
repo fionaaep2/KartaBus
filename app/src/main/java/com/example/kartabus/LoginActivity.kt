@@ -1,7 +1,9 @@
+
 package com.example.kartabus
 
 import android.os.Bundle
 import android.content.Intent
+import android.graphics.Color
 import android.text.method.PasswordTransformationMethod
 import android.text.method.HideReturnsTransformationMethod
 import android.widget.*
@@ -20,11 +22,38 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
+        // STATUS BAR BIRU, IKON PUTIH
+        window.statusBarColor = Color.parseColor("#1557E8")
+        window.decorView.systemUiVisibility = 0
+
         supportActionBar?.hide()
 
         etUsername = findViewById(R.id.etUsernameLogin)
         etPassword = findViewById(R.id.etPasswordLogin)
         btnShowPassword = findViewById(R.id.btnShowPasswordLogin)
+
+        // Ambil username yang tersimpan dari proses pendaftaran
+        val preferences = getSharedPreferences(
+            "KartaBusPrefs",
+            MODE_PRIVATE
+        )
+
+        val usernameTerdaftar = preferences.getString(
+            "REGISTERED_USERNAME",
+            ""
+        )
+
+        val usernameDariRegister = intent.getStringExtra("USERNAME")
+
+        // Isi otomatis kolom username
+        val usernameOtomatis =
+            usernameDariRegister?.takeIf { it.isNotBlank() }
+                ?: usernameTerdaftar.orEmpty()
+
+        if (usernameOtomatis.isNotEmpty()) {
+            etUsername.setText(usernameOtomatis)
+            etPassword.requestFocus()
+        }
 
         // Tampilkan atau sembunyikan password
         btnShowPassword.setOnClickListener {
@@ -92,7 +121,18 @@ class LoginActivity : AppCompatActivity() {
             }
 
             else -> {
-                // Berpindah ke Home Page KartaBus
+
+                // Simpan identitas pengguna yang login
+                val preferences = getSharedPreferences(
+                    "KartaBusPrefs",
+                    MODE_PRIVATE
+                )
+
+                preferences.edit()
+                    .putString("USER_IDENTIFIER", username)
+                    .apply()
+
+                // Masuk ke halaman Home
                 val intent = Intent(
                     this@LoginActivity,
                     MainActivity::class.java

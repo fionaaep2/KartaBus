@@ -2,18 +2,26 @@ package com.example.kartabus
 
 import android.content.Intent
 import android.os.Bundle
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.view.View
 import android.widget.Button
 import android.widget.GridLayout
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import android.content.res.ColorStateList
 import androidx.appcompat.app.AppCompatActivity
-import android.graphics.Color
 
 class PilihKursiActivity : AppCompatActivity() {
 
     private val kursiTerpilih = mutableListOf<String>()
-    private val kursiTidakTersedia = listOf("A2", "B3", "C1", "D4")
+
+    private val kursiTidakTersedia = setOf(
+        "A2", "B3", "C1", "D4",
+        "E2", "F3", "G1", "H4"
+    )
 
     private var namaBus = "Bus"
     private var jamBerangkat = "-"
@@ -22,6 +30,14 @@ class PilihKursiActivity : AppCompatActivity() {
     private var asal = "-"
     private var tujuan = "-"
     private var tanggal = "-"
+
+    private val warnaBiru = Color.parseColor("#1557E8")
+    private val warnaTersedia = Color.parseColor("#E8F0FF")
+    private val warnaTerisi = Color.LTGRAY
+
+    private fun dp(nilai: Int): Int {
+        return (nilai * resources.displayMetrics.density).toInt()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,104 +58,254 @@ class PilihKursiActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvJadwalKursi).text =
             "$jamBerangkat - $jamTiba"
         findViewById<TextView>(R.id.tvTanggalKursi).text = tanggal
-        findViewById<TextView>(R.id.tvHargaKursi).text =
-            "Rp${String.format("%,d", harga).replace(',', '.')}"
 
-        findViewById<TextView>(R.id.btnKembaliKursi).setOnClickListener {
-            finish()
-        }
+        findViewById<TextView>(R.id.tvHargaKursi).text =
+            formatRupiah(harga)
+
+        findViewById<TextView>(R.id.btnKembaliKursi)
+            .setOnClickListener {
+                finish()
+            }
 
         buatDaftarKursi()
 
-        findViewById<Button>(R.id.btnLanjutKursi).setOnClickListener {
-            if (kursiTerpilih.isEmpty()) {
-                Toast.makeText(
+        findViewById<Button>(R.id.btnLanjutKursi)
+            .setOnClickListener {
+
+                if (kursiTerpilih.isEmpty()) {
+                    Toast.makeText(
+                        this,
+                        "Silakan pilih kursi terlebih dahulu",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    return@setOnClickListener
+                }
+
+                val pindah = Intent(
                     this,
-                    "Silakan pilih kursi terlebih dahulu",
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else {
-                val intent = Intent(this, DataPemesanActivity::class.java)
+                    DataPemesanActivity::class.java
+                )
 
-                intent.putExtra("BUS_NAMA", namaBus)
-                intent.putExtra("JAM_BERANGKAT", jamBerangkat)
-                intent.putExtra("JAM_TIBA", jamTiba)
-                intent.putExtra("HARGA", harga)
-                intent.putExtra("ASAL", asal)
-                intent.putExtra("TUJUAN", tujuan)
-                intent.putExtra("TANGGAL", tanggal)
-                intent.putExtra("KURSI", kursiTerpilih.joinToString(","))
+                pindah.putExtra("BUS_NAMA", namaBus)
+                pindah.putExtra("JAM_BERANGKAT", jamBerangkat)
+                pindah.putExtra("JAM_TIBA", jamTiba)
+                pindah.putExtra("HARGA", harga)
+                pindah.putExtra("ASAL", asal)
+                pindah.putExtra("TUJUAN", tujuan)
+                pindah.putExtra("TANGGAL", tanggal)
+                pindah.putExtra(
+                    "KURSI",
+                    kursiTerpilih.joinToString(",")
+                )
 
-                startActivity(intent)
+                startActivity(pindah)
+            }
+    }
+
+    private fun buatDaftarKursi() {
+        val grid = findViewById<GridLayout>(R.id.gridKursi)
+
+        grid.removeAllViews()
+        grid.columnCount = 5
+
+        // BAGIAN DEPAN: SOPIR DI KANAN
+        val sopir = TextView(this).apply {
+            text = "SOPIR\n🛞"
+            gravity = Gravity.CENTER
+            textSize = 12f
+            setTextColor(Color.WHITE)
+            setTypeface(null, Typeface.BOLD)
+            background = bentukKotak(warnaBiru, 10)
+        }
+
+        tambahKeGrid(grid, sopir, 3, 2, 1f, dp(65))
+
+        val dashboard = TextView(this).apply {
+            text = "DASHBOARD"
+            gravity = Gravity.CENTER
+            textSize = 11f
+            setTextColor(Color.DKGRAY)
+            setTypeface(null, Typeface.BOLD)
+            background = bentukKotak(
+                Color.parseColor("#DCE5F2"),
+                10
+            )
+        }
+
+        tambahKeGrid(grid, dashboard, 0, 2, 1f, dp(65))
+
+        // PEMISAH BAGIAN DEPAN
+        val pemisah = TextView(this)
+        tambahKeGrid(grid, pemisah, 0, 5, 1f, dp(15))
+
+        // 10 BARIS KURSI: A SAMPAI J
+        for (huruf in 'A'..'J') {
+
+            for (kolom in 0..4) {
+
+                when (kolom) {
+
+                    0, 1 -> {
+                        val kode = "$huruf${kolom + 1}"
+                        val kursi = buatTampilanKursi(kode)
+
+                        tambahKeGrid(
+                            grid, kursi, kolom, 1, 1f, dp(65)
+                        )
+                    }
+
+                    2 -> {
+                        val lorong = View(this)
+
+                        tambahKeGrid(
+                            grid, lorong, 2, 1, 0.5f, dp(65)
+                        )
+                    }
+
+                    3, 4 -> {
+                        val kode = "$huruf${kolom - 1}"
+                        val kursi = buatTampilanKursi(kode)
+
+                        tambahKeGrid(
+                            grid, kursi, kolom, 1, 1f, dp(65)
+                        )
+                    }
+                }
             }
         }
     }
 
-    private fun buatDaftarKursi() {
-        val gridKursi = findViewById<GridLayout>(R.id.gridKursi)
-        gridKursi.columnCount = 4
+    private fun buatTampilanKursi(kode: String): LinearLayout {
 
-        val baris = listOf("A", "B", "C", "D", "E")
-        val nomor = listOf("1", "2", "3", "4")
+        val tersedia = kode !in kursiTidakTersedia
 
-        for (huruf in baris) {
-            for (angka in nomor) {
+        val wadah = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(2), dp(2), dp(2), dp(2))
+        }
 
-                val kodeKursi = "$huruf$angka"
-                val tombol = Button(this)
+        // SANDARAN KURSI
+        val sandaran = View(this).apply {
+            background = bentukKotak(
+                if (tersedia) warnaBiru else warnaTerisi,
+                6
+            )
+        }
 
-                tombol.text = kodeKursi
-                tombol.textSize = 13f
-                tombol.isAllCaps = false
+        wadah.addView(
+            sandaran,
+            LinearLayout.LayoutParams(
+                dp(30),
+                dp(9)
+            ).apply {
+                bottomMargin = dp(2)
+            }
+        )
 
-                val params = GridLayout.LayoutParams()
-                params.width = 0
-                params.height = 55
-                params.columnSpec = GridLayout.spec(
-                    GridLayout.UNDEFINED,
-                    1f
-                )
-                params.setMargins(6, 6, 6, 6)
-                tombol.layoutParams = params
+        // DUDUKAN KURSI
+        val dudukan = TextView(this).apply {
+            text = kode
+            gravity = Gravity.CENTER
+            textSize = 12f
+            setTypeface(null, Typeface.BOLD)
 
-                if (kodeKursi in kursiTidakTersedia) {
-                    tombol.isEnabled = false
-                    tombol.backgroundTintList =
-                        ColorStateList.valueOf(Color.LTGRAY)
-                    tombol.setTextColor(Color.DKGRAY)
+            setTextColor(
+                if (tersedia) warnaBiru else Color.DKGRAY
+            )
+
+            background = bentukKotak(
+                if (tersedia) warnaTersedia else warnaTerisi,
+                7
+            )
+        }
+
+        wadah.addView(
+            dudukan,
+            LinearLayout.LayoutParams(
+                dp(43),
+                dp(35)
+            )
+        )
+
+        // PILIH DAN BATALKAN KURSI
+        if (tersedia) {
+            wadah.setOnClickListener {
+
+                if (kode in kursiTerpilih) {
+                    kursiTerpilih.remove(kode)
                 } else {
-                    tombol.backgroundTintList =
-                        ColorStateList.valueOf(Color.parseColor("#E8F0FF"))
-                    tombol.setTextColor(Color.parseColor("#1557E8"))
-
-                    tombol.setOnClickListener {
-                        if (kodeKursi in kursiTerpilih) {
-                            kursiTerpilih.remove(kodeKursi)
-                            tombol.backgroundTintList =
-                                ColorStateList.valueOf(
-                                    Color.parseColor("#E8F0FF")
-                                )
-                            tombol.setTextColor(Color.parseColor("#1557E8"))
-                        } else {
-                            kursiTerpilih.add(kodeKursi)
-                            tombol.backgroundTintList =
-                                ColorStateList.valueOf(
-                                    Color.parseColor("#1557E8")
-                                )
-                            tombol.setTextColor(Color.WHITE)
-                        }
-
-                        findViewById<TextView>(R.id.tvKursiTerpilih).text =
-                            if (kursiTerpilih.isEmpty()) {
-                                "Belum ada kursi dipilih"
-                            } else {
-                                "Kursi: ${kursiTerpilih.joinToString(", ")}"
-                            }
-                    }
+                    kursiTerpilih.add(kode)
                 }
 
-                gridKursi.addView(tombol)
+                perbaruiWarnaKursi(
+                    sandaran,
+                    dudukan,
+                    kode
+                )
+
+                perbaruiRingkasan()
             }
         }
+
+        return wadah
+    }
+
+    private fun perbaruiWarnaKursi(
+        sandaran: View,
+        dudukan: TextView,
+        kode: String
+    ) {
+        val dipilih = kode in kursiTerpilih
+        val warna = if (dipilih) warnaBiru else warnaTersedia
+
+        sandaran.background = bentukKotak(warna, 6)
+        dudukan.background = bentukKotak(warna, 7)
+
+        dudukan.setTextColor(
+            if (dipilih) Color.WHITE else warnaBiru
+        )
+    }
+
+    private fun perbaruiRingkasan() {
+        findViewById<TextView>(R.id.tvKursiTerpilih).text =
+            if (kursiTerpilih.isEmpty()) {
+                "Belum ada kursi dipilih"
+            } else {
+                "Kursi: ${kursiTerpilih.joinToString(", ")}"
+            }
+    }
+
+    private fun tambahKeGrid(
+        grid: GridLayout,
+        view: View,
+        kolom: Int,
+        rentang: Int,
+        bobot: Float,
+        tinggi: Int
+    ) {
+        val params = GridLayout.LayoutParams().apply {
+            width = 0
+            height = tinggi
+            columnSpec = GridLayout.spec(kolom, rentang, bobot)
+            setMargins(dp(2), dp(3), dp(2), dp(3))
+        }
+
+        grid.addView(view, params)
+    }
+
+    private fun bentukKotak(
+        warna: Int,
+        radius: Int
+    ): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(warna)
+            cornerRadius = dp(radius).toFloat()
+        }
+    }
+
+    private fun formatRupiah(nominal: Int): String {
+        return "Rp${String.format("%,d", nominal).replace(',', '.')}"
     }
 }

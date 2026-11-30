@@ -1,3 +1,4 @@
+
 package com.example.kartabus
 
 import android.content.Intent
@@ -23,9 +24,16 @@ class DataPemesanActivity : AppCompatActivity() {
         val tanggal = intent.getStringExtra("TANGGAL") ?: "-"
         val kursi = intent.getStringExtra("KURSI") ?: "-"
         val harga = intent.getIntExtra("HARGA", 0)
+        val jamBerangkat = intent.getStringExtra("JAM_BERANGKAT") ?: "-"
+        val jamTiba = intent.getStringExtra("JAM_TIBA") ?: "-"
 
         // Hitung total harga
-        val jumlahKursi = kursi.split(",").size
+        val jumlahKursi = if (kursi.isBlank() || kursi == "-") {
+            0
+        } else {
+            kursi.split(",").size
+        }
+
         val totalHarga = harga * jumlahKursi
 
         // Tampilkan ringkasan perjalanan
@@ -36,70 +44,71 @@ class DataPemesanActivity : AppCompatActivity() {
             "Rp${String.format("%,d", totalHarga).replace(',', '.')}"
 
         // Tombol kembali
-        findViewById<TextView>(R.id.btnKembaliPemesan).setOnClickListener {
-            finish()
-        }
-
-        // Tombol lanjutkan
-        findViewById<Button>(R.id.btnLanjutPemesan).setOnClickListener {
-
-            val nama = findViewById<EditText>(R.id.etNamaPemesan)
-                .text.toString().trim()
-
-            val nomorHp = findViewById<EditText>(R.id.etNomorHpPemesan)
-                .text.toString().trim()
-
-            val email = findViewById<EditText>(R.id.etEmailPemesan)
-                .text.toString().trim()
-
-            // Validasi data kosong
-            if (nama.isEmpty() || nomorHp.isEmpty() || email.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "Lengkapi semua data pemesan terlebih dahulu",
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
+        findViewById<TextView>(R.id.btnKembaliPemesan)
+            .setOnClickListener {
+                finish()
             }
 
-            // Validasi email
-            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                Toast.makeText(
+        // Tombol lanjut
+        findViewById<Button>(R.id.btnLanjutPemesan)
+            .setOnClickListener {
+
+                val nama = findViewById<EditText>(R.id.etNamaPemesan)
+                    .text.toString().trim()
+
+                val nomorHp = findViewById<EditText>(R.id.etNomorHpPemesan)
+                    .text.toString().trim()
+
+                val email = findViewById<EditText>(R.id.etEmailPemesan)
+                    .text.toString().trim()
+
+                if (nama.isEmpty() || nomorHp.isEmpty() || email.isEmpty()) {
+                    Toast.makeText(
+                        this,
+                        "Lengkapi semua data pemesan terlebih dahulu",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setOnClickListener
+                }
+
+                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    Toast.makeText(
+                        this,
+                        "Format email belum benar",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setOnClickListener
+                }
+
+                if (!nomorHp.matches(Regex("^08[0-9]{8,11}$"))) {
+                    Toast.makeText(
+                        this,
+                        "Nomor HP tidak valid",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setOnClickListener
+                }
+
+                // Kirim data ke Detail Pemesanan
+                val pindah = Intent(
                     this,
-                    "Format email belum benar",
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
+                    DetailPemesananActivity::class.java
+                )
+
+                pindah.putExtra("BUS_NAMA", namaBus)
+                pindah.putExtra("ASAL", asal)
+                pindah.putExtra("TUJUAN", tujuan)
+                pindah.putExtra("TANGGAL", tanggal)
+                pindah.putExtra("KURSI", kursi)
+                pindah.putExtra("HARGA", harga)
+                pindah.putExtra("TOTAL_HARGA", totalHarga)
+                pindah.putExtra("JAM_BERANGKAT", jamBerangkat)
+                pindah.putExtra("JAM_TIBA", jamTiba)
+                pindah.putExtra("NAMA_PEMESAN", nama)
+                pindah.putExtra("NOMOR_HP", nomorHp)
+                pindah.putExtra("EMAIL", email)
+
+                startActivity(pindah)
             }
-
-            // Validasi nomor HP
-            if (nomorHp.length < 10) {
-                Toast.makeText(
-                    this,
-                    "Nomor HP tidak valid",
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
-
-            // Pindah ke Detail Pemesanan
-            val intent = Intent(
-                this,
-                DetailPemesananActivity::class.java
-            )
-
-            intent.putExtra("BUS_NAMA", namaBus)
-            intent.putExtra("ASAL", asal)
-            intent.putExtra("TUJUAN", tujuan)
-            intent.putExtra("TANGGAL", tanggal)
-            intent.putExtra("KURSI", kursi)
-            intent.putExtra("HARGA", harga)
-            intent.putExtra("TOTAL_HARGA", totalHarga)
-            intent.putExtra("NAMA_PEMESAN", nama)
-            intent.putExtra("NOMOR_HP", nomorHp)
-            intent.putExtra("EMAIL", email)
-
-            startActivity(intent)
-        }
     }
 }

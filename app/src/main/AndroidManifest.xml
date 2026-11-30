@@ -16,53 +16,75 @@
         <activity
             android:name=".SplashActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
-        <!-- HALAMAN REGISTER -->
+        <!-- REGISTER -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- HALAMAN LOGIN -->
+        <!-- LOGIN -->
         <activity
             android:name=".LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- HALAMAN HOME -->
+        <!-- HOME -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- HALAMAN BUS -->
+        <!-- BUS -->
         <activity
             android:name=".BusActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- HALAMAN RIWAYAT TRANSAKSI -->
+        <!-- TIKET SAYA -->
+        <activity
+            android:name=".TiketSayaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- AKUN -->
+        <activity
+            android:name=".AkunActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- RIWAYAT -->
         <activity
             android:name=".RiwayatActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- HALAMAN PILIH KURSI -->
+        <!-- PILIH KURSI -->
         <activity
             android:name=".PilihKursiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- HALAMAN DATA PEMESAN -->
+        <!-- DATA PEMESAN -->
         <activity
             android:name=".DataPemesanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- DETAIL PEMESANAN -->
+        <activity
+            android:name=".DetailPemesananActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- PEMBAYARAN -->
+        <activity
+            android:name=".PembayaranActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
